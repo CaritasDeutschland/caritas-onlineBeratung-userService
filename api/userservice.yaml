@@ -2838,6 +2838,16 @@ components:
           type: string
           description: "The consultant's personal registration redirect URL, or null
             if none is set. Used by the registration page to redirect visitors of the deep link."
+        absent:
+          type: boolean
+          description: "Whether the consultant has activated the absence notice. Used by the
+            registration page to inform visitors of the deep link before they register."
+          example: false
+        absenceMessage:
+          type: string
+          description: "The consultant's absence message while absent, otherwise null.
+            Shown to visitors of the deep link before they register."
+          example: Bin nicht da
         agencies:
           type: array
           items:
