@@ -2454,6 +2454,32 @@ public class UserControllerIT {
   }
 
   @Test
+  public void getConsultantPublicData_Should_returnAbsenceData_When_consultantIsAbsent()
+      throws Exception {
+    var consultant = givenAValidConsultant();
+    consultant.setAbsent(true);
+    consultant.setAbsenceMessage("Bin nicht da");
+
+    mvc.perform(get(PATH_GET_PUBLIC_CONSULTANT_DATA).contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.absent", is(true)))
+        .andExpect(jsonPath("$.absenceMessage", is("Bin nicht da")));
+  }
+
+  @Test
+  public void getConsultantPublicData_Should_notReturnAbsenceMessage_When_consultantIsNotAbsent()
+      throws Exception {
+    var consultant = givenAValidConsultant();
+    consultant.setAbsent(false);
+    consultant.setAbsenceMessage("Bin nicht da");
+
+    mvc.perform(get(PATH_GET_PUBLIC_CONSULTANT_DATA).contentType(MediaType.APPLICATION_JSON))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.absent", is(false)))
+        .andExpect(jsonPath("$.absenceMessage").doesNotExist());
+  }
+
+  @Test
   public void
       updateE2eInChats_Should_returnAccepted_When_adviceSeekerWithoutInitializedSessionIsGiven()
           throws Exception {
