@@ -53,7 +53,12 @@ public class ConsultantDtoMapper implements DtoMapperUtils {
             .agencies(agencyDtoList)
             // expose the personal redirect override so the public registration page
             // can redirect visitors of the deep link.
-            .registrationUrl(consultant.getRegistrationUrl());
+            .registrationUrl(consultant.getRegistrationUrl())
+            // expose the absence notice so the public registration page can inform
+            // visitors of the deep link before they register. The message is only
+            // exposed while the consultant is absent.
+            .absent(consultant.isAbsent())
+            .absenceMessage(consultant.isAbsent() ? consultant.getAbsenceMessage() : null);
 
     if (mapNames) {
       consultantResponseDto.firstName(consultant.getFirstName()).lastName(consultant.getLastName());
